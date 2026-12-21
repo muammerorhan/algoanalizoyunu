@@ -285,44 +285,47 @@ class _GameScreenState extends State<GameScreen> {
           };
 
           return Expanded(
-            child: GestureDetector(
-              onTap: () {
-                HapticFeedback.selectionClick();
-                _controller.selectDifficulty(mode);
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
-                decoration: BoxDecoration(
-                  color: selected
-                      ? PirateColors.goldBright
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      mode.label,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: selected
-                            ? PirateColors.oceanDeep
-                            : PirateColors.textPrimary,
+            child: Tooltip(
+              message: mode.description,
+              child: GestureDetector(
+                onTap: () {
+                  HapticFeedback.selectionClick();
+                  _controller.selectDifficulty(mode);
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 4),
+                  decoration: BoxDecoration(
+                    color: selected
+                        ? PirateColors.goldBright
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        mode.label,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: selected
+                              ? PirateColors.oceanDeep
+                              : PirateColors.textPrimary,
+                        ),
                       ),
-                    ),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: selected
-                            ? PirateColors.oceanDeep.withValues(alpha: 0.78)
-                            : PirateColors.textSecondary,
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: selected
+                              ? PirateColors.oceanDeep.withValues(alpha: 0.78)
+                              : PirateColors.textSecondary,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -487,6 +490,16 @@ class _GameScreenState extends State<GameScreen> {
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: PirateColors.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                state.difficulty.description,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12,
                   color: PirateColors.textSecondary,
                 ),
               ),
