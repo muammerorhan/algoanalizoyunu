@@ -56,7 +56,16 @@ class _GoldMinimapState extends State<GoldMinimap> {
   }
 
   void _syncViewport() {
-    if (!mounted || !widget.scrollController.hasClients) return;
+    if (!mounted) return;
+    if (!widget.scrollController.hasClients) {
+      if (_startFraction != 0.0 || _endFraction != 1.0) {
+        setState(() {
+          _startFraction = 0.0;
+          _endFraction = 1.0;
+        });
+      }
+      return;
+    }
     final pos = widget.scrollController.position;
     final totalWidth = pos.viewportDimension + pos.maxScrollExtent;
     if (totalWidth <= 0 || pos.maxScrollExtent <= 0) {

@@ -543,51 +543,43 @@ class _GameScreenState extends State<GameScreen> {
             builder: (context, constraints) {
               final cardHeight = math.min(138.0, constraints.maxHeight);
 
-              if (remaining.length == 1) {
-                return Center(
-                  child: SizedBox(
-                    height: cardHeight,
-                    child: ChestCard(
-                      value: remaining.first,
-                      isLeftEnd: true,
-                      isRightEnd: true,
-                      isInteractive: state.canHumanAct,
-                      onTap: () => _onTakeSide(ChestSide.left),
-                    ),
-                  ),
-                );
-              }
-
-              if (remaining.length == 2) {
+              // Tüm kalan sandıklar ekrana sığıyorsa: gereksiz boşluk bırakmadan
+              // hepsini tek sırada yan yana ortalayarak göster.
+              final totalFitsWidth = remaining.length * _itemExtent - 8.0;
+              if (totalFitsWidth <= constraints.maxWidth) {
                 return Center(
                   child: SizedBox(
                     height: cardHeight,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ChestCard(
-                          value: remaining.first,
-                          isLeftEnd: true,
-                          isRightEnd: false,
-                          isInteractive: state.canHumanAct,
-                          onTap: () => _onTakeSide(ChestSide.left),
-                        ),
-                        const SizedBox(width: 12),
-                        ChestCard(
-                          value: remaining.last,
-                          isLeftEnd: false,
-                          isRightEnd: true,
-                          isInteractive: state.canHumanAct,
-                          onTap: () => _onTakeSide(ChestSide.right),
-                        ),
-                      ],
+                      children: List<Widget>.generate(remaining.length, (index) {
+                        final isLeft = index == 0;
+                        final isRight = index == remaining.length - 1;
+                        final ChestSide? side = isLeft
+                            ? ChestSide.left
+                            : (isRight ? ChestSide.right : null);
+
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            right: isRight ? 0 : 8,
+                          ),
+                          child: ChestCard(
+                            value: remaining[index],
+                            isLeftEnd: isLeft,
+                            isRightEnd: isRight,
+                            isInteractive: state.canHumanAct,
+                            onTap:
+                                side == null ? null : () => _onTakeSide(side),
+                          ),
+                        );
+                      }),
                     ),
                   ),
                 );
               }
 
-              // 3+ sandıkta: sol ve sağ alınabilir sandıklar kenarlarda sabit kalır,
-              // sadece ortadaki kilitli sandıklar yatay kaydırılır.
+              // Ekrana sığmayan uzun dizilerde: sol ve sağ alınabilir sandıklar
+              // kenarlarda sabit kalır, aradaki kilitli sandıklar tam dolu olarak kayar.
               final interiorChests = remaining.sublist(1, remaining.length - 1);
 
               return Center(
@@ -614,33 +606,21 @@ class _GameScreenState extends State<GameScreen> {
                         ),
                       ),
                       Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, middleConstraints) {
-                            final totalMiddleWidth =
-                                interiorChests.length * _itemExtent - 8.0;
-                            final sidePad = math.max(
-                              2.0,
-                              (middleConstraints.maxWidth - totalMiddleWidth) /
-                                  2,
-                            );
-
-                            return ListView.builder(
-                              controller: _chestScrollController,
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.symmetric(horizontal: sidePad),
-                              itemExtent: _itemExtent,
-                              itemCount: interiorChests.length,
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                  padding: const EdgeInsets.only(right: 8),
-                                  child: ChestCard(
-                                    value: interiorChests[index],
-                                    isLeftEnd: false,
-                                    isRightEnd: false,
-                                    isInteractive: false,
-                                  ),
-                                );
-                              },
+                        child: ListView.builder(
+                          controller: _chestScrollController,
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: 2),
+                          itemExtent: _itemExtent,
+                          itemCount: interiorChests.length,
+                          itemBuilder: (context, index) {
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChestCard(
+                                value: interiorChests[index],
+                                isLeftEnd: false,
+                                isRightEnd: false,
+                                isInteractive: false,
+                              ),
                             );
                           },
                         ),
