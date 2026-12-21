@@ -20,10 +20,10 @@
 
 ## Proje Yapısı
 
-- `lib/models/` — Zorluk modları, bölüm yapılandırması, DP açıklama ve oyun durumu modelleri
-- `lib/engine/` — `LevelGenerator`, `DpSolver`, `AiOpponent`, `GameController`
-- `lib/theme/` — Korsan/denizci teması ve renk paleti
-- `lib/ui/` — Ana oyun ekranı, "Neden bu sandık?" ekranı, özel vektörel sandık çizimleri, Altın Mini-Haritası ve 200 bölüm seçici
+- `lib/models/` — `zorluk_modu.dart`, `bolum_ayari.dart`, `dp_aciklamasi.dart`, `oyun_durumu.dart`
+- `lib/engine/` — `bolum_uretici.dart`, `dinamik_programlama_cozucu.dart`, `rakip_karar_verici.dart`, `oyun_kontrolcusu.dart`
+- `lib/theme/` — `korsan_temasi.dart`
+- `lib/ui/` — `oyun_ekrani.dart`, `neden_bu_sandik_ekrani.dart`, `altin_mini_haritasi.dart`, `bolum_secici.dart`, `sandik_karti.dart`, `sandik_cizimleri.dart`
 - `test/` — 200 bölüm kuralı, determinizm, PDF kontrol örneği `[4, 8, 1, 3]`, minimax doğrulaması ve arayüz testleri
 
 ## Çalıştırma ve Test

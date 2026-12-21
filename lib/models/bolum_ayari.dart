@@ -1,4 +1,4 @@
-import 'difficulty.dart';
+import 'zorluk_modu.dart';
 
 /// Tek bir bölümün deterministik başlangıç yapılandırması.
 class LevelConfig {

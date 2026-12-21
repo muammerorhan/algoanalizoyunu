@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:korsan_hazinesi/engine/ai_opponent.dart';
-import 'package:korsan_hazinesi/engine/game_controller.dart';
-import 'package:korsan_hazinesi/models/difficulty.dart';
+import 'package:korsan_hazinesi/engine/oyun_kontrolcusu.dart';
+import 'package:korsan_hazinesi/engine/rakip_karar_verici.dart';
+import 'package:korsan_hazinesi/models/zorluk_modu.dart';
 
 void main() {
   group('GameController & Rakip Modları', () {

@@ -3,15 +3,15 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../engine/game_controller.dart';
-import '../../engine/level_generator.dart';
-import '../../models/difficulty.dart';
-import '../../models/game_state.dart';
-import '../../theme/pirate_theme.dart';
-import '../widgets/chest_card.dart';
-import '../widgets/gold_minimap.dart';
-import '../widgets/level_picker_sheet.dart';
-import 'why_this_chest_screen.dart';
+import '../../engine/bolum_uretici.dart';
+import '../../engine/oyun_kontrolcusu.dart';
+import '../../models/oyun_durumu.dart';
+import '../../models/zorluk_modu.dart';
+import '../../theme/korsan_temasi.dart';
+import '../widgets/altin_mini_haritasi.dart';
+import '../widgets/bolum_secici.dart';
+import '../widgets/sandik_karti.dart';
+import 'neden_bu_sandik_ekrani.dart';
 
 /// Korsan Hazinesi oyununun ana mobil ekranı.
 class GameScreen extends StatefulWidget {

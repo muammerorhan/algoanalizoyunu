@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/pirate_theme.dart';
+import '../../theme/korsan_temasi.dart';
 
 /// Tek bir hazine sandığının vektörel çizimi (kartlar için).
 class PirateChestIcon extends StatelessWidget {

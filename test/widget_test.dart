@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:korsan_hazinesi/engine/game_controller.dart';
-import 'package:korsan_hazinesi/models/difficulty.dart';
-import 'package:korsan_hazinesi/theme/pirate_theme.dart';
-import 'package:korsan_hazinesi/ui/screens/game_screen.dart';
-import 'package:korsan_hazinesi/ui/widgets/gold_minimap.dart';
+import 'package:korsan_hazinesi/engine/oyun_kontrolcusu.dart';
+import 'package:korsan_hazinesi/models/zorluk_modu.dart';
+import 'package:korsan_hazinesi/theme/korsan_temasi.dart';
+import 'package:korsan_hazinesi/ui/screens/oyun_ekrani.dart';
+import 'package:korsan_hazinesi/ui/widgets/altin_mini_haritasi.dart';
 
 Widget _wrapWithApp(GameController controller, {Size size = const Size(390, 844)}) {
   return MediaQuery(

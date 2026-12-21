@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../models/difficulty.dart';
-import '../../models/dp_explanation.dart';
-import '../../theme/pirate_theme.dart';
-import '../widgets/chest_card.dart';
-import '../widgets/chest_illustration.dart';
+import '../../models/dp_aciklamasi.dart';
+import '../../models/zorluk_modu.dart';
+import '../../theme/korsan_temasi.dart';
+import '../widgets/sandik_cizimleri.dart';
+import '../widgets/sandik_karti.dart';
 
 /// Zor (Dinamik Programlama) modunda bilgisayarın yaptığı son hamlenin
 /// karar anı dizisini, sol/sağ puan farklarını ve seçilen ucu gösteren ekran.

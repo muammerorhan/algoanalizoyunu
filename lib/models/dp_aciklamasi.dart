@@ -1,4 +1,4 @@
-import 'difficulty.dart';
+import 'zorluk_modu.dart';
 
 /// Zor (Dinamik Programlama) modunda bilgisayarın bir hamlesinin karar anı özeti.
 class DpExplanation {

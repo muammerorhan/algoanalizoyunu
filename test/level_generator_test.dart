@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:korsan_hazinesi/engine/level_generator.dart';
-import 'package:korsan_hazinesi/models/difficulty.dart';
+import 'package:korsan_hazinesi/engine/bolum_uretici.dart';
+import 'package:korsan_hazinesi/models/zorluk_modu.dart';
 
 void main() {
   group('LevelGenerator', () {

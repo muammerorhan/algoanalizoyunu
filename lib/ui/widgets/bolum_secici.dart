@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../engine/level_generator.dart';
-import '../../theme/pirate_theme.dart';
+import '../../engine/bolum_uretici.dart';
+import '../../theme/korsan_temasi.dart';
 
 /// 200 bölümden herhangi birine hızlıca geçiş yapmayı sağlayan alt pencere.
 class LevelPickerSheet extends StatefulWidget {

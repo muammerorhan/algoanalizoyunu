@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../theme/pirate_theme.dart';
+import '../../theme/korsan_temasi.dart';
 
 /// 100 sandığa kadar tüm kalan sandıkları kuşbakışı gösteren ve
 /// dokunarak/sürükleyerek istenen konuma zıplamayı sağlayan Altın Mini-Haritası.

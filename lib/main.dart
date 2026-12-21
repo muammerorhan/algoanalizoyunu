@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'theme/pirate_theme.dart';
-import 'ui/screens/game_screen.dart';
+import 'theme/korsan_temasi.dart';
+import 'ui/screens/oyun_ekrani.dart';
 
 void main() {
   runApp(const KorsanHazinesiApp());

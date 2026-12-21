@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../theme/pirate_theme.dart';
-import 'chest_illustration.dart';
+import '../../theme/korsan_temasi.dart';
+import 'sandik_cizimleri.dart';
 
 /// Sandık sırasındaki tek bir sandık kartı.
 class ChestCard extends StatelessWidget {

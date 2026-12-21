@@ -1,5 +1,5 @@
-import 'difficulty.dart';
-import 'dp_explanation.dart';
+import 'dp_aciklamasi.dart';
+import 'zorluk_modu.dart';
 
 /// Tek bir hamle kaydı (oyun içi bilgi ve geri bildirim için).
 class MoveSummary {
