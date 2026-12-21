@@ -541,40 +541,130 @@ class _GameScreenState extends State<GameScreen> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final totalContentWidth = remaining.length * _itemExtent - 8.0;
-              final sidePad = math.max(
-                4.0,
-                (constraints.maxWidth - totalContentWidth) / 2,
-              );
               final cardHeight = math.min(138.0, constraints.maxHeight);
+
+              if (remaining.length == 1) {
+                return Center(
+                  child: SizedBox(
+                    height: cardHeight,
+                    child: ChestCard(
+                      value: remaining.first,
+                      isLeftEnd: true,
+                      isRightEnd: true,
+                      isInteractive: state.canHumanAct,
+                      onTap: () => _onTakeSide(ChestSide.left),
+                    ),
+                  ),
+                );
+              }
+
+              if (remaining.length == 2) {
+                return Center(
+                  child: SizedBox(
+                    height: cardHeight,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ChestCard(
+                          value: remaining.first,
+                          isLeftEnd: true,
+                          isRightEnd: false,
+                          isInteractive: state.canHumanAct,
+                          onTap: () => _onTakeSide(ChestSide.left),
+                        ),
+                        const SizedBox(width: 12),
+                        ChestCard(
+                          value: remaining.last,
+                          isLeftEnd: false,
+                          isRightEnd: true,
+                          isInteractive: state.canHumanAct,
+                          onTap: () => _onTakeSide(ChestSide.right),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
+              // 3+ sandıkta: sol ve sağ alınabilir sandıklar kenarlarda sabit kalır,
+              // sadece ortadaki kilitli sandıklar yatay kaydırılır.
+              final interiorChests = remaining.sublist(1, remaining.length - 1);
 
               return Center(
                 child: SizedBox(
                   height: cardHeight,
-                  child: ListView.builder(
-                    controller: _chestScrollController,
-                    scrollDirection: Axis.horizontal,
-                    padding: EdgeInsets.symmetric(horizontal: sidePad),
-                    itemExtent: _itemExtent,
-                    itemCount: remaining.length,
-                    itemBuilder: (context, index) {
-                      final isLeft = index == 0;
-                      final isRight = index == remaining.length - 1;
-                      final ChestSide? side = isLeft
-                          ? ChestSide.left
-                          : (isRight ? ChestSide.right : null);
-
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChestCard(
-                          value: remaining[index],
-                          isLeftEnd: isLeft,
-                          isRightEnd: isRight,
-                          isInteractive: state.canHumanAct,
-                          onTap: side == null ? null : () => _onTakeSide(side),
+                  child: Row(
+                    children: [
+                      ChestCard(
+                        value: remaining.first,
+                        isLeftEnd: true,
+                        isRightEnd: false,
+                        isInteractive: state.canHumanAct,
+                        onTap: () => _onTakeSide(ChestSide.left),
+                      ),
+                      Container(
+                        width: 1.5,
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 14,
                         ),
-                      );
-                    },
+                        decoration: BoxDecoration(
+                          color: PirateColors.emerald.withValues(alpha: 0.35),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                      ),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, middleConstraints) {
+                            final totalMiddleWidth =
+                                interiorChests.length * _itemExtent - 8.0;
+                            final sidePad = math.max(
+                              2.0,
+                              (middleConstraints.maxWidth - totalMiddleWidth) /
+                                  2,
+                            );
+
+                            return ListView.builder(
+                              controller: _chestScrollController,
+                              scrollDirection: Axis.horizontal,
+                              padding: EdgeInsets.symmetric(horizontal: sidePad),
+                              itemExtent: _itemExtent,
+                              itemCount: interiorChests.length,
+                              itemBuilder: (context, index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: ChestCard(
+                                    value: interiorChests[index],
+                                    isLeftEnd: false,
+                                    isRightEnd: false,
+                                    isInteractive: false,
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                      Container(
+                        width: 1.5,
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color:
+                              PirateColors.goldBright.withValues(alpha: 0.35),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                      ),
+                      ChestCard(
+                        value: remaining.last,
+                        isLeftEnd: false,
+                        isRightEnd: true,
+                        isInteractive: state.canHumanAct,
+                        onTap: () => _onTakeSide(ChestSide.right),
+                      ),
+                    ],
                   ),
                 ),
               );

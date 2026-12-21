@@ -84,10 +84,13 @@ void main() {
     expect(controller.state.totalChests, 100);
     expect(find.textContaining('Altın Mini-Haritası'), findsOneWidget);
 
-    // Minimap ortasına dokunarak diziyi kaydır ve sabit butonların kaldığını doğrula.
+    // Minimap ortasına dokunarak diziyi kaydır; hem iki uç sandık kartı
+    // hem de alt butonlar ekranda sabit kalmalıdır.
     await tester.tap(find.byType(GoldMinimap));
     await tester.pumpAndSettle();
 
+    expect(find.text('SOL'), findsOneWidget);
+    expect(find.text('SAĞ'), findsOneWidget);
     expect(find.textContaining('Solu al'), findsOneWidget);
     expect(find.textContaining('Sağı al'), findsOneWidget);
 
